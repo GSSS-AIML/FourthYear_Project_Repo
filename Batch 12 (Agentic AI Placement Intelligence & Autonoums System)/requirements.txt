@@ -1,0 +1,28 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Database
+sqlalchemy==2.0.36
+pymysql==1.1.1
+alembic==1.14.0
+
+# Settings / validation
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+# HTTP client (Ollama LLM calls)
+httpx==0.28.1
+
+# File handling
+python-multipart==0.0.20
+openpyxl==3.1.5
+pypdf==5.1.0
+python-docx==1.1.2
+
+# PDF generation
+reportlab==4.2.5
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.2
