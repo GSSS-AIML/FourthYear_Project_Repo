@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- jQuery UI CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Register | Forgery Lens</title>
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            background: rgba(248, 250, 252, 0.8);
+            border: 2px solid transparent;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+                <i class="fa-solid fa-layer-group me-2"></i>Forgery Lens
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fa-solid fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 active text-primary fw-bold" href="register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3"
+                            style="width: 60px; height: 60px;">
+                            <i class="fa-solid fa-user-plus fa-xl"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark">Create Account</h2>
+                        <p class="text-muted">Join the Forgery Lens community today</p>
+                    </div>
+
+                    <form id="signupform">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="John Doe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Phone
+                                    Number</label>
+                                <input type="text" class="form-control" id="phone" name="phone"
+                                    placeholder="9876543210">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="name@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Date of
+                                    Birth</label>
+                                <input type="text" class="form-control" id="dob" name="dob" placeholder="Select Date">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Password</label>
+                                <input type="password" class="form-control" id="pswd" name="pswd"
+                                    placeholder="••••••••">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Confirm
+                                    Password</label>
+                                <input type="password" class="form-control" id="confirm_password"
+                                    name="confirm_password" placeholder="••••••••">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-secondary small fw-bold text-uppercase">Address</label>
+                                <textarea class="form-control" id="addr" name="addr" rows="2"
+                                    placeholder="Your full address"></textarea>
+                            </div>
+
+                            <div class="col-md-6 order-md-2 mt-4">
+                                <button id="signup" type="submit" class="btn btn-primary w-100">
+                                    Register Account <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                            <div class="col-md-6 order-md-1 mt-4">
+                                <button id="reset" type="reset" class="btn btn-outline-secondary w-100 border-0">
+                                    Reset Form
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="login" class="text-decoration-none text-muted small hover-primary">Already have an
+                                account? <span class="fw-bold text-primary">Login</span></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-white py-4 mt-auto">
+        <small class="opacity-75">Forgery Lens © <span id="year">2023</span></small>
+    </footer>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.js"></script>
+
+    <script>
+
+        $(function () {
+
+            $("#dob").datepicker({ maxDate: new Date() });
+
+            $("#year").html(new Date().getFullYear());
+
+
+            $("#signup").click(function (e) {
+
+                // e.preventDefault(); // Prevent default since we handle ajax manually, though button type is submit. 
+                // Actually original code returned false or used e.preventDefault() inside conditional blocks.
+                // It's safer to prevent default at start if we are doing ajax.
+                e.preventDefault();
+
+                if ($("#name").val() == '' || $("#pswd").val() == '' || $("#email").val() == '' || $("#phone").val() == '' || $("#addr").val() == '' || $("#confirm_password").val() == '' || $("#dob").val() == '') {
+                    alert("Please Fill All Fields");
+                    return;
+                }
+
+                if ($("#name").val() !== '') {
+                    var check = /^[A-Za-z ]+$/;
+                    var username = $("#name").val();
+                    if (!check.test(username)) {
+                        alert('Please Enter A Valid Name');
+                        return;
+                    }
+                }
+
+                if ($("#phone").val() !== '') {
+                    var check = /^(6|7|8|9)[0-9]{9}$/;
+                    var phone = $("#phone").val();
+                    if (!check.test(phone)) {
+                        alert('Please Enter A Valid Phone Number');
+                        return;
+                    }
+                }
+
+                if ($("#email").val() !== '') {
+                    var check = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                    var email = $("#email").val();
+                    if (!check.test(email)) {
+                        alert('Please Enter A Valid Email');
+                        return;
+                    }
+                }
+
+                if ($("#pswd").val() !== $("#confirm_password").val()) {
+                    alert("Your Password Doesn't Match");
+                    return;
+                }
+
+                var uname = document.getElementById('name').value;
+                var pswd = document.getElementById('pswd').value;
+                var email = document.getElementById('email').value;
+                var phone = document.getElementById('phone').value;
+                var addr = document.getElementById('addr').value;
+                var dob = document.getElementById('dob').value;
+
+                $.ajax({
+                    type: 'GET',
+                    url: '/regdata',
+                    contentType: 'application/json;charset=UTF-8',
+                    data: {
+                        'uname': uname,
+                        'dob': dob,
+                        'email': email,
+                        'phone': phone,
+                        'pswd': pswd,
+                        'addr': addr
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                        alerter(data);
+                        if (data != "Email already used. Try with different email") {
+                            window.location = 'register';
+                        }
+                    },
+                });
+
+            });
+
+            function alerter(data) {
+                alert(data);
+            }
+
+        });
+    </script>
+</body>
+
+</html>
