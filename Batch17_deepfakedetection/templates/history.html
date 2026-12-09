@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Forgery Lens | History</title>
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+                <i class="fa-solid fa-layer-group me-2"></i>Forgery Lens
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fa-solid fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="/mainpage">Image Detection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="/spam">Spam Detection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 active" href="/history">History</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="nav-link px-3" href="/login">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5 text-white">
+                    <h1 class="display-4 fw-bold mb-3">Analysis History</h1>
+                    <p class="lead opacity-75">Your past image analyses</p>
+                </div>
+
+                <div class="glass-card p-4 p-md-5">
+                    <!-- History tabs -->
+                    <ul class="nav nav-tabs mb-4" id="histTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="img-tab" data-bs-toggle="tab"
+                                data-bs-target="#img-pane" type="button" role="tab" aria-selected="true">
+                                <i class="fa-solid fa-image me-2"></i>Image Results
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="spam-tab" data-bs-toggle="tab"
+                                data-bs-target="#spam-pane" type="button" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-envelope-circle-check me-2"></i>Spam Results
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="histTabContent">
+                    <div class="tab-pane fade show active" id="img-pane" role="tabpanel" aria-labelledby="img-tab">
+                    {% if rows %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Result</th>
+                                    <th>Accuracy</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in rows %}
+                                <tr>
+                                    <td>{{ r[3] }}</td>
+                                    <td>
+                                        {% if r[1] == 'AI Generated Image' %}
+                                        <span class="badge bg-danger">{{ r[1] }}</span>
+                                        {% else %}
+                                        <span class="badge bg-success">{{ r[1] }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ r[2] }}{% if r[2] and r[2][0] in '0123456789' %}%{% endif %}</td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-sm btn-primary view-btn"
+                                            data-bs-toggle="modal" data-bs-target="#viewModal"
+                                            data-img="./static/uploads/{{ r[0] }}" data-result="{{ r[1] }}">
+                                            <i class="fa-solid fa-eye me-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fa-solid fa-clock-rotate-left fs-1 mb-3 d-block opacity-50"></i>
+                        <p class="fw-bold">No image history yet. Analyze an image to see it here.</p>
+                    </div>
+                    {% endif %}
+                    </div>
+                    <div class="tab-pane fade" id="spam-pane" role="tabpanel" aria-labelledby="spam-tab">
+                    {% if spam_rows %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Text</th>
+                                    <th>Result</th>
+                                    <th>Accuracy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for s in spam_rows %}
+                                <tr>
+                                    <td>{{ s[3] }}</td>
+                                    <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ s[0] }}">{{ s[0] }}</td>
+                                    <td>
+                                        {% if s[1] == 'Spam' %}
+                                        <span class="badge bg-danger">{{ s[1] }}</span>
+                                        {% else %}
+                                        <span class="badge bg-success">{{ s[1] }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ s[2] }}%</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fa-solid fa-envelope-circle-check fs-1 mb-3 d-block opacity-50"></i>
+                        <p class="fw-bold">No spam history yet. Check a message to see it here.</p>
+                    </div>
+                    {% endif %}
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="viewModalLabel">Analyzed Image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="viewModalImg" src="" alt="Analyzed image" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-white py-4 mt-auto">
+        <small class="opacity-75">Forgery Lens © <span id="year">2023</span> | Powered by Advanced AI</small>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        var viewModal = document.getElementById('viewModal');
+        viewModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            document.getElementById('viewModalImg').src = button.getAttribute('data-img');
+            document.getElementById('viewModalLabel').textContent = button.getAttribute('data-result') || 'Analyzed Image';
+        });
+        viewModal.addEventListener('hidden.bs.modal', function () {
+            document.getElementById('viewModalImg').src = '';
+        });
+    </script>
+</body>
+
+</html>

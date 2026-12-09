@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Home | Forgery Lens</title>
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            padding: 2rem;
+            height: 100%;
+        }
+
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+                <i class="fa-solid fa-layer-group me-2"></i>Forgery Lens
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fa-solid fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 active text-primary fw-bold" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="container pt-5 mt-5">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-6 text-white">
+                <h1 class="display-3 fw-bold mb-4">Deepfake Detection <br><span class="text-primary-light"
+                        style="color: #60a5fa;">Redefined.</span></h1>
+                <p class="lead mb-4 opacity-75">Forgery Lens leverages advanced diffusion models and Convolutional
+                    Neural Networks (CNNs) to differentiate between AI-generated and real-world images with
+                    unprecedented accuracy.</p>
+                <div class="d-flex gap-3">
+                    <a href="login" class="btn btn-primary btn-lg px-4 rounded-pill shadow-lg border-0"
+                        style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">Start Detection</a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-4 rounded-pill">Learn More</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <div class="glass-card p-2">
+                    <img src="../static/images/banner.jpg" class="img-fluid rounded-4 shadow" alt="Banner"
+                        style="width: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="container py-5" id="features">
+        <div class="row g-4">
+            <div class="col-lg-12 mb-4 text-center text-white">
+                <h2 class="display-5 fw-bold">Why Choose Forgery Lens?</h2>
+                <p class="lead opacity-75">Powered by state-of-the-art AI technology</p>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fa-solid fa-microchip fa-xl"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Advanced AI Core</h4>
+                    <p class="text-muted">Combines diffusion models and CNNs to stay ahead of sophisticated generative
+                        AI techniques.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fa-solid fa-bullseye fa-xl"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">High Accuracy</h4>
+                    <p class="text-muted">Robust training on vast datasets ensures minimal false positives and reliable
+                        results.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fa-solid fa-bolt fa-xl"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Lightning Fast</h4>
+                    <p class="text-muted">Optimized for speed, delivering accurate detection results in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How it Works -->
+    <div class="container py-5 mb-5">
+        <div class="glass-card-dark p-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">How It Works</h2>
+                <p class="opacity-75">Simple, transparent, and effective analysis pipeline.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="d-flex flex-column align-items-center text-center">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-4 fw-bold fs-4 shadow-lg"
+                            style="width: 60px; height: 60px;">1</div>
+                        <h5 class="fw-bold">Upload Image</h5>
+                        <p class="small opacity-75">Upload any suspicious image through our secure interface. We support
+                            various formats.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex flex-column align-items-center text-center">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-4 fw-bold fs-4 shadow-lg"
+                            style="width: 60px; height: 60px;">2</div>
+                        <h5 class="fw-bold">AI Analysis</h5>
+                        <p class="small opacity-75">Our engine pre-processes, neutralizes noise, and scans for diffusion
+                            artifacts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex flex-column align-items-center text-center">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-4 fw-bold fs-4 shadow-lg"
+                            style="width: 60px; height: 60px;">3</div>
+                        <h5 class="fw-bold">Get Results</h5>
+                        <p class="small opacity-75">Receive specific feedback on whether the image is real or
+                            AI-generated.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-white py-4 mt-auto">
+        <small class="opacity-75">Forgery Lens © <span id="year">2023</span> | Powered by Advanced AI</small>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(function () {
+            $("#year").html(new Date().getFullYear());
+        })
+    </script>
+</body>
+
+</html>

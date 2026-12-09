@@ -1,0 +1,11 @@
+flask
+mysql-connector-python
+opencv-python
+numpy
+Pillow
+matplotlib
+google-generativeai
+torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+tokenizers
+safetensors
